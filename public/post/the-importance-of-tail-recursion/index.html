@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The importance of tail recursion · AlbertoImpl</title>
+
+  
+
+  <meta property="og:title" content="The importance of tail recursion · AlbertoImpl" />
+  <meta property="og:site_name" content="AlbertoImpl" />
+  <meta property="og:url" content="https://albertoimpl.com/post/the-importance-of-tail-recursion/" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:article:published_time" content="2015-12-05T23:16:00Z" />
+  
+
+  <link rel="alternate" type="application/rss+xml" title="AlbertoImpl" href="https://albertoimpl.com/index.xml" />
+  <link rel="stylesheet" href="https://albertoimpl.com/css/style.css?v=2" />
+</head>
+<body>
+  <header>
+    <h1><a href="https://albertoimpl.com/">AlbertoImpl</a></h1>
+    <nav>
+      <a href="https://albertoimpl.com/about/">About</a>
+      <a href="https://albertoimpl.com/index.xml">RSS</a>
+    </nav>
+  </header>
+
+  <main>
+    
+<article>
+  <header class="post-header">
+    <h1>The importance of tail recursion</h1>
+    <div class="post-meta">
+      5 December 2015
+      
+    </div>
+  </header>
+  <div class="post-content">
+    <p>On your way to becoming a more functional developer, you have to regain some of your recursion skills.
+Recursion is pure functional programming best natural match because you don’t need any state to recurse.</p>
+<p>If we look into its pure mathematical concept, a function has no side effects and no state. No side effects mean you can’t use counters in loops since that would be a mutable state being modified (with would be the side effect).
+Recursive algorithms are simpler because they only deal with input values. In an iterative algorithm, we need to consider the list as a whole.</p>
+<pre><code>def factorial_iterative(n)
+  accumulated = 1
+  while n &gt; 1
+    accumulated = n * accumulated
+    n = n - 1
+  end
+  accumulated
+end
+</code></pre>
+<p>However, dealing with recursion is a dangerous thing, <a href="http://www.refactoring.com/catalog/replaceRecursionWithIteration.html">also a bad smell</a>, since we could end up with a stack overflow if we are not careful enough. The stack will expand per call. Several languages help us avoid having expanding stacks.</p>
+<pre><code>def factorial_recursive(n)
+  return 1 if n &lt;= 1
+  n * factorial_recursive(n - 1)
+end
+</code></pre>
+<p>A tail call happens when a function makes a function call as its final action so there are no outstanding operations within the function at the moment the return occurs.
+If you no longer need the stack, you can unwind the recursive calls.</p>
+<pre><code>def factorial_tailcall(n, accumulated=1)
+  return accumulated if n &lt;= 1
+  factorial_tailcall(n - 1, n * accumulated)
+end
+</code></pre>
+<p>Sadly, some languages like Java don’t support tail recursion.</p>
+<p>I&rsquo;ve found a few tricks to reach a similar optimization using lambda expressions in Java 8. Almost like the <a href="http://mrhaki.blogspot.ie/2011/04/groovy-goodness-recursion-with-closure.html">trampolines used in Groovy</a>.</p>
+<pre><code>def factorial
+factorial = {
+    it &lt;= 1 ? 1 : it * factorial(it - 1)
+}
+</code></pre>
+<p>By just adding the trampoline, the function will be returning a TrampolineClosure until it reaches the value, without increasing the stack.</p>
+<pre><code>def factorial
+factorial = {it, acc = 1-&gt;
+    it &lt;= 1 ? acc : factorial.trampoline(it - 1, it * acc)
+}.trampoline()
+</code></pre>
+<p>Java 8 didn’t add any compile level tail recursion support. There are some security sensitive methods that count stack frames between JDK library code and calling code to figure out who&rsquo;s calling them.
+We can still create our own functional interface with a similar behavior <a href="https://github.com/groovy/groovy-core/blob/master/src/main/groovy/lang/TrampolineClosure.java">inspired by the Groovy TrampolineClosure implementation</a>.</p>
+<pre><code>@FunctionalInterface
+public interface Trampoline&lt;V&gt; {
+
+    V trampoline();
+
+    default V call() {
+        Object trampoline = this;
+        while (trampoline instanceof Trampoline) {
+            trampoline = ((Trampoline) trampoline).trampoline();
+        }
+        @SuppressWarnings(&quot;unchecked&quot;)
+        V value = (V) trampoline;
+        return value;
+    }
+}
+</code></pre>
+<p>By using this Trampoline interface our factorial function will look like this:</p>
+<pre><code>public static Trampoline factorial(final int n, final BigInteger accumulated) {
+    return () -&gt; {
+        if (n &lt;= 1) return accumulated;
+        return factorial(n - 1, accumulated.multiply(BigInteger.valueOf(n)));
+    };
+}
+</code></pre>
+<p>Full examples can be found here:</p>
+<ul>
+<li>Ruby: <a href="https://gist.github.com/AlbertoImpl/1bc5fe6f30653c4fbf58">https://gist.github.com/AlbertoImpl/1bc5fe6f30653c4fbf58</a></li>
+<li>Java: <a href="https://gist.github.com/AlbertoImpl/3fbf55d5310e0b185e9a">https://gist.github.com/AlbertoImpl/3fbf55d5310e0b185e9a</a></li>
+</ul>
+
+  </div>
+  <div class="share">
+    Share:
+    <a href="https://twitter.com/intent/tweet?text=The&#43;importance&#43;of&#43;tail&#43;recursion&url=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fthe-importance-of-tail-recursion%2F" target="_blank" rel="noopener">Twitter</a>
+    <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fthe-importance-of-tail-recursion%2F&title=The&#43;importance&#43;of&#43;tail&#43;recursion" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:?subject=The&#43;importance&#43;of&#43;tail&#43;recursion&body=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fthe-importance-of-tail-recursion%2F">Email</a>
+  </div>
+</article>
+
+  </main>
+
+  <footer>
+    <a href="https://albertoimpl.com/index.xml">rss feed</a>
+  </footer>
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-70265538-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-70265538-1');
+  </script>
+  
+</body>
+</html>

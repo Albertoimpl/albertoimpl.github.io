@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The current state of Java native images · AlbertoImpl</title>
+
+  
+
+  <meta property="og:title" content="The current state of Java native images · AlbertoImpl" />
+  <meta property="og:site_name" content="AlbertoImpl" />
+  <meta property="og:url" content="https://albertoimpl.com/post/current-state-java-native-images/" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:article:published_time" content="2022-09-30T16:56:17&#43;02:00" />
+  
+
+  <link rel="alternate" type="application/rss+xml" title="AlbertoImpl" href="https://albertoimpl.com/index.xml" />
+  <link rel="stylesheet" href="https://albertoimpl.com/css/style.css?v=2" />
+</head>
+<body>
+  <header>
+    <h1><a href="https://albertoimpl.com/">AlbertoImpl</a></h1>
+    <nav>
+      <a href="https://albertoimpl.com/about/">About</a>
+      <a href="https://albertoimpl.com/index.xml">RSS</a>
+    </nav>
+  </header>
+
+  <main>
+    
+<article>
+  <header class="post-header">
+    <h1>The current state of Java native images</h1>
+    <div class="post-meta">
+      30 September 2022
+      
+    </div>
+  </header>
+  <div class="post-content">
+    <p>Native compilation of Java applications revolutionized the whole ecosystem and enabled new kinds of workloads written in Java.
+A lot of engineering effort was required for it to succeed and a significant marketing budget was spent to add it to the Java developer radar.</p>
+<p>However, the tradeoffs and implications when taming this horse are not always obvious nor shared with the same passion as its benefits.</p>
+<p><strong>The good</strong> things are the ones we keep reading all the time <a href="https://www.graalvm.org/native-image/">we will have compacted native executables and memory consumption, startup time, and application size among others will improve dramatically</a>.</p>
+<p><strong>The bad</strong> is that <a href="https://blogs.oracle.com/javamagazine/post/pedal-to-the-metal-high-performance-java-with-graalvm-native-image">peak throughput and max latency in some cases could be worse than a regular Just In Time application</a>. The JVM is one of the best pieces of engineering out there, and it won&rsquo;t be there helping us anymore.</p>
+<p><strong>The ugly</strong> is that we are working in a closed world now. That means every class, every method call, and every variable must be known beforehand during compilation. And because of some of Java’s dynamic features when using a native image it will only include the elements reached from our applications entry point, meaning that <a href="https://www.graalvm.org/22.1/reference-manual/native-image/Limitations/">we will never be 100% sure if a code path will break our application in runtime.</a></p>
+<p>Because <strong>not every class can be reached when compiling the application as a native image</strong>, we need to start adding information to the <a href="https://www.graalvm.org/22.2/reference-manual/native-image/metadata/">metadata</a>.</p>
+<p>For example:</p>
+<pre tabindex="0"><code>{
+  &#34;name&#34;:&#34;io.swagger.models.AbstractModel&#34;,
+  &#34;allDeclaredFields&#34;:true,
+  &#34;queryAllDeclaredMethods&#34;:true,
+  &#34;methods&#34;:[
+    {&#34;name&#34;:&#34;getExclusiveMaximum&#34;,&#34;parameterTypes&#34;:[] }, 
+    {&#34;name&#34;:&#34;getExclusiveMinimum&#34;,&#34;parameterTypes&#34;:[] }, 
+    {&#34;name&#34;:&#34;getExternalDocs&#34;,&#34;parameterTypes&#34;:[] }, 
+    {&#34;name&#34;:&#34;getMaxLength&#34;,&#34;parameterTypes&#34;:[] }, 
+    {&#34;name&#34;:&#34;getMaximum&#34;,&#34;parameterTypes&#34;:[] }, 
+    {&#34;name&#34;:&#34;getMinLength&#34;,&#34;parameterTypes&#34;:[] }, 
+</code></pre><p>Manually adding every single possible class and method is not very practical, so what can we do today to be comfortable enough to put an application into production?
+<a href="https://www.graalvm.org/22.0/reference-manual/native-image/Agent/">GraalVM SDK comes with an agent</a> that helps us generate the configuration for the project when a code path is executed in runtime.</p>
+<p>The application can be run by passing a couple of parameters to be told it needs to be running with the agent:</p>
+<pre tabindex="0"><code>java -agentlib:native-image-agent=config-output-dir=src/main/resources/META-INF/native-image -jar build/libs/myapp.jar
+</code></pre><p>After that, we can execute our acceptance tests suite:</p>
+<pre tabindex="0"><code>./gradlew acceptanceTest
+</code></pre><p>And after stopping our application we see that it generated all <a href="https://www.graalvm.org/22.2/reference-manual/native-image/metadata/#specifying-metadata-with-json">the JSON configuration</a> for us:</p>
+<pre tabindex="0"><code>tree src/main/resources/META-INF
+
+src/main/resources/META-INF
+└── native-image
+    ├── agent-extracted-predefined-classes
+    ├── jni-config.json
+    ├── predefined-classes-config.json
+    ├── proxy-config.json
+    ├── reflect-config.json
+    ├── resource-config.json
+    └── serialization-config.json
+2 directories, 6 files
+</code></pre><p>This is a great starting point but <strong>most projects are not compatible yet with native compilation</strong>.
+<a href="https://github.com/oracle/graalvm-reachability-metadata/tree/master/metadata">A new repository was created in order for everything to contribute reachability-metadata for every project.</a> However, it is still early days and not every project is there.
+That leaves us with very few options if we still want to use them and have a higher confidence level.</p>
+<p>For example, we use swagger-parser: <code>io.swagger.parser.v3:swagger-parser</code> to parse and generate some OpenAPI spec objects.</p>
+<p><strong>If we don&rsquo;t parse an object that will execute all the parsing code paths, with all its fields in our acceptance test suite, it will not work for every scenario, meaning that it will likely crash in production at runtime.</strong></p>
+<p>By looking at <a href="https://github.com/swagger-api/swagger-core/blob/f06d463d829ea4f51d846cdcdda37f448def9f7c/modules/swagger-core/src/main/java/io/swagger/v3/core/util/ObjectMapperFactory.java#L157-L208">this chunk of code</a> we can see how by going through an if statement or not, things can get out of hands very easily.
+Even if we today add a full object in our tests, what happens when <code>swagger-parser</code> gets upgraded will remain unknown.</p>
+<p>Something that improved recently is that we can now execute the unit tests of a project with the agent to trigger code paths that are not triggered by the agent and <code>config-merge-dir</code> to merge the configuration instead of replacing the acceptance test ones.</p>
+<p>By just adding the VM option:</p>
+<pre tabindex="0"><code>-agentlib:native-image-agent=config-merge-dir=src/main/resources/META-INF/native-image
+</code></pre><p><a href="https://junit.org/junit5/docs/current/user-guide/#writing-tests-conditional-execution-native">There is even JUnit5 support for it now</a>.</p>
+<p>However, even if this is a great step forward for our confidence, because now we are covering almost 99% of our project, that does not mean that we are covering 99% of the libraries themselves.</p>
+<p>So, what can we do about it? We can apply the same method with the repository of the external dependency and run the agent there too:</p>
+<pre tabindex="0"><code>git clone https://github.com/swagger-api/swagger-core.git
+
+MAVEN_OPTS=-agentlib:native-image-agent=config-merge-dir=src/main/resources/META-INF/native-image&#34; ./mvnw install
+</code></pre><p>This should give us a much better level of confidence and that configuration can be contributed to <a href="https://github.com/oracle/graalvm-reachability-metadata">reachability-metadata</a> making us very good Open Source citizens.</p>
+<p>In conclusion, native images are a very useful tool that brought a lot of innovation into the Java ecosystem, frameworks supporting them do a very decent job when inferring the required native configurations for reflection, resources, proxies, etc… but there are still several other pieces that need to be navigated when trying to make it production ready for some use cases.</p>
+<p>Thanks to <a href="https://twitter.com/abelsromero">Abel Salgado</a>, <a href="https://github.com/visomar">Vicente Soriano</a>, <a href="https://twitter.com/ilozano2">Ignacio Lozano</a>, and <a href="https://twitter.com/sdeleuze">Sébastien Deleuze</a> for their feedback on this article.</p>
+
+  </div>
+  <div class="share">
+    Share:
+    <a href="https://twitter.com/intent/tweet?text=The&#43;current&#43;state&#43;of&#43;Java&#43;native&#43;images&url=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fcurrent-state-java-native-images%2F" target="_blank" rel="noopener">Twitter</a>
+    <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fcurrent-state-java-native-images%2F&title=The&#43;current&#43;state&#43;of&#43;Java&#43;native&#43;images" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:?subject=The&#43;current&#43;state&#43;of&#43;Java&#43;native&#43;images&body=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fcurrent-state-java-native-images%2F">Email</a>
+  </div>
+</article>
+
+  </main>
+
+  <footer>
+    <a href="https://albertoimpl.com/index.xml">rss feed</a>
+  </footer>
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-70265538-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-70265538-1');
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionando los Daily Standup · AlbertoImpl</title>
+
+  
+
+  <meta property="og:title" content="Cuestionando los Daily Standup · AlbertoImpl" />
+  <meta property="og:site_name" content="AlbertoImpl" />
+  <meta property="og:url" content="https://albertoimpl.com/post/necesitamos-los-daily-standup/" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:article:published_time" content="2020-04-30T12:46:36&#43;02:00" />
+  
+
+  <link rel="alternate" type="application/rss+xml" title="AlbertoImpl" href="https://albertoimpl.com/index.xml" />
+  <link rel="stylesheet" href="https://albertoimpl.com/css/style.css?v=2" />
+</head>
+<body>
+  <header>
+    <h1><a href="https://albertoimpl.com/">AlbertoImpl</a></h1>
+    <nav>
+      <a href="https://albertoimpl.com/about/">About</a>
+      <a href="https://albertoimpl.com/index.xml">RSS</a>
+    </nav>
+  </header>
+
+  <main>
+    
+<article>
+  <header class="post-header">
+    <h1>Cuestionando los Daily Standup</h1>
+    <div class="post-meta">
+      30 April 2020
+      
+    </div>
+  </header>
+  <div class="post-content">
+    <p>Los Daily Standup son una de las herramientas más usadas desde que se popularizó el uso de <a href="https://www.scrum.org/resources/what-is-a-daily-scrum">Scrum</a> pero, como toda herramienta, hay que pensar muy bien qué aporta al equipo.</p>
+<p>La forma más común de ejecutar el Daily es respondiendo a las preguntas:</p>
+<ul>
+<li>¿Qué hiciste ayer?</li>
+<li>¿Qué vas a hacer hoy?</li>
+<li>¿Qué impedimentos o bloqueos no te están dejando ejecutar tu trabajo?</li>
+</ul>
+<p>Nosotros dejamos de hacer Dailies hace un tiempo.
+Somos un equipo <a href="https://timezone.io/team/spring-cloud-services">completamente distribuido</a> en diferentes franjas horarias y experimentamos cambiando la frecuencia de cada reunión que teníamos y pasamos de tener Dailies, una retro y un planning cada dos semanas a no tener Dailies y hacer retros y planning cada semana.
+<strong>La comunicación ha mejorado considerablemente, se ha vuelto más asíncrona, y aunque hay más que leer cada día, tenemos una idea más clara de en qué está trabajando cada miembro del equipo</strong>, ya que cada día, escribimos qué avance hemos tenido en cada tarea, si esto es relevante para el equipo.
+Si en algún momento, queremos hablar con alguien, por sociabilizar o porque tengamos algún problema, solemos rápidamente empezar una videollamada o hacer Pair Programming.</p>
+<h2 id="cómo-se-debe-enfocar-un-daily-standup">¿Cómo se debe enfocar un Daily Standup?</h2>
+<p>Para nosotros, el Daily no era lo que todo el mundo repetía: qué hice ayer, qué hago hoy y qué me bloquea. Lo veo demasiada información para un Daily, sobre todo en equipos relativamente grandes.</p>
+<p>Cuando hacíamos los Dailies, el formato era teniendo el backlog delante y viendo en qué se está trabajando en ese momento.
+Una persona, que va rotando cada día, va leyendo qué hay en la columa de tareas que se están llevando a cabo. De esta forma, sólo hay una persona hablando y no los N componentes del equipo diciendo, todo OK, asegurando así que el backlog siempre está actualizado. Salvo que alguien necesite ayuda o quiera comentar algo, pero es que, <strong>que se espere al Daily para pedir ayuda, ¡Está muy mal!</strong> Hay que pedir ayuda en cuando la necesites, y no esperar al día siguiente o al final de tu día para hacerlo.</p>
+<h2 id="lo-que-de-verdad-importa">Lo que de verdad importa</h2>
+<p>Lo principal es entender la dirección a la que se quiere ir, si estás en un entorno donde hay confianza en el equipo el estado individual no debería ser relevante. Además, qué mejor forma de decirle al equipo que confías en todas las personas que lo componen que dejando de individualizar el trabajo y tratando las metas como objetivos comunes.
+Lo único en lo que hay que reinicidir periódicamente es en si tenemos claros nuestros objetivos y en si tenemos todo lo que necesitamos para alcanzarlos.
+Por eso, nosotros le quitamos el peso a los Dailies y, cada semana, conjuntamente, entre otras cosas, nos preguntamos:</p>
+<ul>
+<li>En un planning: ¿Tenemos claro nuestros objetivos?</li>
+<li>En una retrospectiva: ¿Tenemos todo lo que necesitamos para alcanzarlos?</li>
+</ul>
+<h2 id="cómo-salimos-del-blucle">¿Cómo salimos del blucle?</h2>
+<p>En nuestro equipo, tenemos una plantilla de experimentos, con un formato sencillo:
+Problema a resolver, hipótesis, método, duración e indicadores de éxito.
+Después de tres semanas sin Dailies percibíamos todo el equipo por igual que:</p>
+<ul>
+<li>No se perdía más contexto que a día de hoy</li>
+<li>La comunicación mejoraba o se quedaba igual</li>
+<li>No duplicábamos trabajo</li>
+<li>Ahorrábamos tiempo</li>
+</ul>
+<p>Si no estábamos todos de acuerdo, una vez pasadas tres semanas, volveríamos a los Dailies.
+Todos apreciamos el tener una reunión menos cada día que apenas nos aportaba al equipo.
+Desde que empezó el experimento, la mayoría empezamos a escribir, desde ese mismo día en las historias y <a href="https://slack.github.com/">automatizamos que se publicaran los comentarios en Slack</a>. Así que todo el equipo, en pocos días, acabó cayendo en la tendencia.
+Ser un equipo completamente distribuido en diferentes franjas horarias hace que la comunicación asíncrona sea siempre lo deseado, y si hay algún bloqueo o progreso significativo, lo escribimos en la tarea y avisamos al equipo al momento y no a la mañana siguiente.</p>
+<h2 id="herramientas-que-usamos">Herramientas que usamos</h2>
+<p>Ahora que no miramos  el backlog todos juntos cada día, necesitábamos una forma de saber en qué trabajaba cada compañero.
+<a href="https://slack.github.com/">Configuramos Slack</a> para que cada vez que alguien haga un commit, abra una Pull quest o comente en una issue se publique en Slack, por lo que podemos, en caso de necesitarla, leer toda esa información.
+Para recordarnos las Pull Requests abiertas, usamos <a href="https://pullreminders.com">Pull Panda</a>, un bot que tenemos integrado con Slack y deja un mensaje en el canal si algo lleva más de un día esperando ser revisado, además te manda un mensaje directo cuando alguien te asigna para revisar algo.
+La mayoría venimos de practicar <a href="https://en.wikipedia.org/wiki/Extreme_programming">XP</a> de forma <a href="https://builttoadapt.io/pivotal-labs-a-very-different-type-of-consultancy-9b47a27f0388">muy, muy, muy exigente</a> durante años. Por lo que practicamos Pair Programming a menudo, evitando así silos de información y pudiendo compartir, con empatía, las decisiones que se están tomando.
+Una de las primeras cosas que intento añadir a cada equipo son los <a href="https://www.uvm.edu/sites/default/files/working-agreements-defined.pdf">Acuerdos de Trabajo del Equipo</a> y enfatizar en la <a href="https://www.agilealliance.org/glossary/definition-of-done">Definición de Completada</a> para cada historia. Tener retrospectivas con mayor frecuencia, hace que, constantemente, salgan elementos para añadir y quitar en cada una de ellas.</p>
+<h2 id="conclusiones">Conclusiones</h2>
+<p>Cada equipo es un mundo, y que a nosotros nos haya funcionado esta forma de trabajar, en este contexto, con estas personas, desarrollando estos productos, no quiere decir que lo mismo le funcione a otros equipos, ni sea lo mejor, ni que no se pueda mejorar.
+Es preferible, en entornos distribuidos, la comunicación asíncrona y al alcance de todos.
+Los Dailies son una gran herramienta, si se ejecutan bien y aportan algo a todo el equipo pero es más importante tener claro el rumbo a saber exactamente quién hace qué.</p>
+<p>Gracias a <a href="https://github.com/migueloop">Miguel Ruiz</a>, <a href="https://twitter.com/raquelpau">Raquel Pau</a>, <a href="https://twitter.com/_Raul_Avila">Raúl Ávila</a> y <a href="https://twitter.com/flopezluis">Félix López</a> por revisar el texto y por sus comentarios.</p>
+
+  </div>
+  <div class="share">
+    Share:
+    <a href="https://twitter.com/intent/tweet?text=Cuestionando&#43;los&#43;Daily&#43;Standup&url=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fnecesitamos-los-daily-standup%2F" target="_blank" rel="noopener">Twitter</a>
+    <a href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fnecesitamos-los-daily-standup%2F&title=Cuestionando&#43;los&#43;Daily&#43;Standup" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:?subject=Cuestionando&#43;los&#43;Daily&#43;Standup&body=https%3A%2F%2Falbertoimpl.com%2Fpost%2Fnecesitamos-los-daily-standup%2F">Email</a>
+  </div>
+</article>
+
+  </main>
+
+  <footer>
+    <a href="https://albertoimpl.com/index.xml">rss feed</a>
+  </footer>
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-70265538-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-70265538-1');
+  </script>
+  
+</body>
+</html>
