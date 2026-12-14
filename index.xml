@@ -18,7 +18,7 @@
 				<link>https://albertoimpl.com/working-with-alberto/</link>
 				<pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://albertoimpl.com/working-with-alberto/</guid>
-				<description>&lt;h2 id=&#34;what-ive-built&#34;&gt;What I’ve built&lt;/h2&gt;&#xA;&lt;p&gt;I’m a Principal Engineer with more than 15 years of experience building software. I’ve designed, coded, and shipped secure API gateways, configuration servers, and tools for deterministic dependency and code upgrades. These products are used by dozens of Fortune 500 companies. We took them from idea to production, and they are still running today with regular security patches and dependency updates.&lt;/p&gt;&#xA;&lt;p&gt;At Broadcom, I was part of the Spring Engineering team. I contributed extensively to the Spring open-source ecosystem and helped build the secure, highly available enterprise products that helped the company make money with open source. These products supported resilient architectures and included platform-specific features.&lt;/p&gt;</description>
+				<description>&lt;p&gt;I’m currently on a career break and open to new problems, including ones outside the areas I’ve worked in. If you’re working on a hard problem you care about, or just want to chat, drop me an email.&lt;/p&gt;&#xA;&lt;p&gt;I work fully remotely and am happy to travel occasionally.&lt;/p&gt;&#xA;&lt;p&gt;For my background, products, open-source work, and talks, see &lt;a href=&#34;https://albertoimpl.com/about/&#34;&gt;About Alberto&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;mailto:albertoimpl@gmail.com&#34;&gt;Email Alberto&lt;/a&gt;&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>The current state of Java native images</title>

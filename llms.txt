@@ -2,15 +2,9 @@
 
 > Alberto Ríos Calleja — Principal Engineer with more than 15 years building secure products and contributing to open source.
 
-## Blog Posts
+## About Alberto
 
-- [The current state of Java native images](https://albertoimpl.com/post/current-state-java-native-images/): Native compilation of Java applications revolutionized the whole ecosystem and enabled new kinds of workloads written in …
-- [Cuestionando los Daily Standup](https://albertoimpl.com/post/necesitamos-los-daily-standup/): Los Daily Standup son una de las herramientas más usadas desde que se popularizó el uso de Scrum pero, como toda …
-- [The Boy Scout Rule](https://albertoimpl.com/post/the-boy-scout-rule/): Every other developer has been in a situation where they see a very nasty piece of code they don&rsquo;t even want to …
-- [The importance of tail recursion](https://albertoimpl.com/post/the-importance-of-tail-recursion/): On your way to becoming a more functional developer, you have to regain some of your recursion skills. Recursion is pure …
+- [Working with Alberto](https://albertoimpl.com/working-with-alberto/): What I’m open to, work arrangement, and how to contact me
+- [Know more about me](https://albertoimpl.com/about/): Full background, products, open-source work, and talks
 
-## Pages
 
-- [Working with Alberto](https://albertoimpl.com/working-with-alberto/): Experience, how I work, and what I’m open to
-- [Know more about me](https://albertoimpl.com/about/): Full bio, conference history, and contact info
-- [RSS Feed](https://albertoimpl.com/index.xml): Subscribe to new posts
