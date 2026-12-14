@@ -1,6 +1,6 @@
 # albertoimpl
 
-> Alberto Ríos Calleja — software engineer writing about distributed systems and engineering practices.
+> Alberto Ríos Calleja — Principal Engineer with more than 15 years building secure products and contributing to open source.
 
 ## Blog Posts
 
@@ -11,5 +11,6 @@
 
 ## Pages
 
-- [About](https://albertoimpl.com/about/): Full bio, conference history, and contact info
+- [Working with Alberto](https://albertoimpl.com/working-with-alberto/): Experience, how I work, and what I’m open to
+- [Know more about me](https://albertoimpl.com/about/): Full bio, conference history, and contact info
 - [RSS Feed](https://albertoimpl.com/index.xml): Subscribe to new posts
